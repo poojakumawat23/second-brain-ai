@@ -25,5 +25,45 @@ def init_db():
         )
     """)
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS chunks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            document_id INTEGER,
+            chunk_index INTEGER,
+            content TEXT NOT NULL,
+            FOREIGN KEY(document_id) REFERENCES documents(id)
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+def save_document(filename, file_path, file_type, text_length, chunk_count):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO documents (filename, file_path, file_type, text_length, chunk_count)
+        VALUES (?, ?, ?, ?, ?)
+    """, (filename, file_path, file_type, text_length, chunk_count))
+
+    document_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+
+    return document_id
+
+
+def save_chunks(document_id, chunks):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    for index, chunk in enumerate(chunks):
+        cursor.execute("""
+            INSERT INTO chunks (document_id, chunk_index, content)
+            VALUES (?, ?, ?)
+        """, (document_id, index, chunk))
+
     conn.commit()
     conn.close()
