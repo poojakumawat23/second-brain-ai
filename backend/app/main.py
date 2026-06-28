@@ -1,10 +1,34 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.upload import router as upload_router
+from app.database.sqlite import init_db
 
 app = FastAPI(
     title="Second Brain AI Backend",
-    version="1.0.0"
+    version="1.0.0",
+    description="Offline-first backend for document ingestion, local processing, and RAG."
 )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(upload_router)
+
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
+
 
 @app.get("/")
 def root():
-    return {"message": "Second Brain AI backend is running locally"}
+    return {
+        "message": "Second Brain AI backend is running locally",
+        "status": "offline-first ready"
+    }
