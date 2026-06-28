@@ -1,10 +1,14 @@
 import os
 import shutil
+
 from fastapi import APIRouter, UploadFile, File
 
-from app.parser.pdf_parser import extract_pdf_text
+from app.parser.parser_factory import extract_text
 
-router = APIRouter(prefix="/documents", tags=["Documents"])
+router = APIRouter(
+    prefix="/documents",
+    tags=["Documents"]
+)
 
 UPLOAD_DIR = "uploads"
 
@@ -18,15 +22,21 @@ async def upload_document(file: UploadFile = File(...)):
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    extracted_text = ""
+    try:
+        extracted_text = extract_text(file_path)
 
-    if file.filename.lower().endswith(".pdf"):
-        extracted_text = extract_pdf_text(file_path)
+        return {
+            "status": "Success",
+            "message": "File uploaded and processed successfully.",
+            "filename": file.filename,
+            "file_path": file_path,
+            "text_length": len(extracted_text),
+            "text_preview": extracted_text[:1000]
+        }
 
-    return {
-        "message": "File uploaded and processed successfully",
-        "filename": file.filename,
-        "file_path": file_path,
-        "text_preview": extracted_text[:1000],
-        "text_length": len(extracted_text)
-    }
+    except ValueError as error:
+        return {
+            "status": "Unsupported File",
+            "message": str(error),
+            "supported_formats": ["pdf", "txt"]
+        }
