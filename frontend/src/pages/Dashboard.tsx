@@ -3,21 +3,28 @@ import { AppShell } from "../components/AppShell";
 import { ChatPanel } from "../components/ChatPanel";
 import { ResultPanel } from "../components/ResultPanel";
 import { UploadPanel } from "../components/UploadPanel";
-
-const starterMessage =
-  "Upload a file to see structured data here. Then ask the AI chatbot questions about uploaded PDF, TXT, or PPTX content.";
+import { StructuredDataPanel } from "../components/StructuredDataPanel";
+import { type StructuredUploadData } from "../services/api";
 
 export function Dashboard() {
-  const [result, setResult] = useState(starterMessage);
+  const [structuredData, setStructuredData] = useState<StructuredUploadData | null>(null);
+  const [chatAnswer, setChatAnswer] = useState<string>("");
 
   return (
     <AppShell
       sidebar={
-        <UploadPanel onStructuredData={setResult} />
+        <UploadPanel onStructuredData={setStructuredData} />
       }
     >
-      <ChatPanel onAnswer={setResult} />
-      <ResultPanel content={result} />
+      <div className="workspace-layout">
+        <div className="workspace-column main-chat-column">
+          <ChatPanel onAnswer={setChatAnswer} />
+          {chatAnswer && <ResultPanel content={chatAnswer} />}
+        </div>
+        <div className="workspace-column metadata-column">
+          <StructuredDataPanel data={structuredData} />
+        </div>
+      </div>
     </AppShell>
   );
 }

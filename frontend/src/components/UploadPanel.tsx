@@ -5,7 +5,7 @@ import { useAsyncAction } from "../hooks/useAsyncAction";
 import { uploadDocument, type StructuredUploadData } from "../services/api";
 
 type UploadPanelProps = {
-  onStructuredData: (content: string) => void;
+  onStructuredData: (data: StructuredUploadData) => void;
 };
 
 export function UploadPanel({ onStructuredData }: UploadPanelProps) {
@@ -23,7 +23,9 @@ export function UploadPanel({ onStructuredData }: UploadPanelProps) {
     await runAction("Uploading and indexing document...", async () => {
       try {
         const data = await uploadDocument(file);
-        onStructuredData(formatStructuredData(data.structured_data));
+        if (data.structured_data) {
+          onStructuredData(data.structured_data);
+        }
         setStatus(data.message ?? "Document uploaded successfully.");
       } catch {
         setStatus("Could not upload the document. Check that the FastAPI backend is running.");
@@ -54,12 +56,4 @@ export function UploadPanel({ onStructuredData }: UploadPanelProps) {
       </button>
     </section>
   );
-}
-
-function formatStructuredData(data?: StructuredUploadData) {
-  if (!data) {
-    return "Upload completed, but no structured data was returned.";
-  }
-
-  return JSON.stringify(data, null, 2);
 }

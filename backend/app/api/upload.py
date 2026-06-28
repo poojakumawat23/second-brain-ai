@@ -81,6 +81,10 @@ async def upload_document(file: UploadFile = File(...)):
         )
         save_chunks(document_id, chunks)
 
+        # Index in RAG service
+        from app.services.rag_service import rag_service
+        rag_service.add_document_chunks(document_id, file.filename, chunks)
+
         structured_data.update({
             "document_id": document_id,
             "text_length": len(cleaned_text),

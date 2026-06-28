@@ -23,9 +23,12 @@ app.include_router(upload_router)
 app.include_router(chat_router)
 
 
+from app.services.rag_service import rag_service
+
 @app.on_event("startup")
 def startup_event():
     init_db()
+    rag_service.init_index_from_db()
 
 
 @app.get("/")
