@@ -5,6 +5,7 @@ from fastapi import APIRouter, UploadFile, File
 
 from app.parser.parser_factory import extract_text
 from app.preprocessing.cleaner import clean_text
+from app.preprocessing.chunker import chunk_text
 
 router = APIRouter(
     prefix="/documents",
@@ -26,6 +27,7 @@ async def upload_document(file: UploadFile = File(...)):
     try:
         extracted_text = extract_text(file_path)
         cleaned_text = clean_text(extracted_text)
+        chunks = chunk_text(cleaned_text)
 
         return {
             "status": "Success",
@@ -35,6 +37,8 @@ async def upload_document(file: UploadFile = File(...)):
             "text_length": len(cleaned_text),
             "text_preview": cleaned_text[:1000],
             "supported_formats": ["pdf", "txt", "pptx"]
+            "chunks_created": len(chunks),
+            "first_chunk": chunks[0] if chunks else ""
         }
 
     except ValueError as error:
