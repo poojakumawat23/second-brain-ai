@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: .
+    container_name: second-brain-backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/backend/uploads
+      - ./backend/vector_store:/app/backend/vector_store
+      - ./backend/database:/app/backend/database
+      - ./models:/app/models
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: second-brain-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:
