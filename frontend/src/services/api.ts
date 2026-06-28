@@ -5,9 +5,19 @@ export type ChatResponse = {
   sources?: string[];
 };
 
-export type SearchResult = {
-  source?: string;
-  content?: string;
+export type StructuredUploadData = {
+  filename?: string;
+  file_path?: string;
+  extension?: string;
+  content_type?: string;
+  category?: string;
+  size_bytes?: number;
+  is_text_extractable?: boolean;
+  document_id?: number | null;
+  text_length?: number;
+  chunks_created?: number;
+  text_preview?: string;
+  chunks?: string[];
 };
 
 export async function uploadDocument(file: File) {
@@ -19,7 +29,7 @@ export async function uploadDocument(file: File) {
     body: formData
   });
 
-  return parseResponse<{ message?: string; filename?: string }>(response);
+  return parseResponse<{ message?: string; structured_data?: StructuredUploadData }>(response);
 }
 
 export async function askDocumentQuestion(question: string) {
@@ -30,22 +40,6 @@ export async function askDocumentQuestion(question: string) {
   });
 
   return parseResponse<ChatResponse>(response);
-}
-
-export async function searchKnowledgeBase(query: string) {
-  const response = await fetch(`${API_BASE_URL}/search?query=${encodeURIComponent(query)}`);
-
-  return parseResponse<{ results?: SearchResult[] }>(response);
-}
-
-export async function generateSummary(filename: string) {
-  const response = await fetch(`${API_BASE_URL}/summary`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ filename })
-  });
-
-  return parseResponse<{ summary?: string }>(response);
 }
 
 async function parseResponse<T>(response: Response): Promise<T> {

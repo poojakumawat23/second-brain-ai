@@ -1,4 +1,4 @@
-import { Brain, Database, Lock, WifiOff } from "lucide-react";
+import { Brain, Database, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { useAppContext } from "../context/AppContext";
 
@@ -27,16 +27,16 @@ export function AppShell({ sidebar, children }: AppShellProps) {
 
         <div className="trust-list" aria-label="Local-first highlights">
           <span>
-            <WifiOff size={16} />
-            Offline-first
+            <Database size={16} />
+            Structured upload
           </span>
           <span>
             <Lock size={16} />
             Private files
           </span>
           <span>
-            <Database size={16} />
-            FAISS memory
+            <Brain size={16} />
+            AI chatbot
           </span>
         </div>
       </aside>
@@ -44,8 +44,8 @@ export function AppShell({ sidebar, children }: AppShellProps) {
       <section className="workspace">
         <header className="workspace-header">
           <div>
-            <p className="eyebrow">RAG workspace</p>
-            <h2>Upload, search, summarize, and chat with your documents.</h2>
+            <p className="eyebrow">AI workspace</p>
+            <h2>Upload any file, review structured data, and ask questions.</h2>
           </div>
           <span className="status-pill">{isBusy ? "Working..." : status}</span>
         </header>

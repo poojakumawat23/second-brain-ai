@@ -74,8 +74,6 @@ button:disabled {
 .brand h1,
 .brand p,
 .section-title h3,
-.feature-card h3,
-.feature-card p,
 .workspace-header h2,
 .eyebrow {
   margin: 0;
@@ -235,64 +233,6 @@ textarea {
   line-height: 1.6;
 }
 
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.stat-card {
-  display: grid;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid #d9e1ec;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.stat-card span {
-  color: #657287;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.stat-card strong {
-  font-size: 26px;
-}
-
-.stat-card small {
-  color: #657287;
-  line-height: 1.45;
-}
-
-.feature-card {
-  display: grid;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid #d9e1ec;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.feature-card svg {
-  color: #2563eb;
-}
-
-.feature-card h3 {
-  font-size: 16px;
-}
-
-.feature-card p {
-  color: #657287;
-  line-height: 1.5;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -328,13 +268,6 @@ textarea {
     width: 100%;
   }
 
-  .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 560px) {
@@ -343,9 +276,7 @@ textarea {
     padding: 18px;
   }
 
-  .trust-list,
-  .feature-grid,
-  .stats-grid {
+  .trust-list {
     grid-template-columns: 1fr;
   }
 }

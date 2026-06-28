@@ -1,2 +1,1 @@
-export { dashboardStats, supportedFileTypes } from "./dashboardData";
-export { formatSearchResults, formatSources } from "./formatters";
+export { formatSources } from "./formatters";

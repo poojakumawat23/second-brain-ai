@@ -2,13 +2,17 @@ import { FileUp, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useAppContext } from "../context/AppContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
-import { uploadDocument } from "../services/api";
+import { uploadDocument, type StructuredUploadData } from "../services/api";
 
-export function UploadPanel() {
+type UploadPanelProps = {
+  onStructuredData: (content: string) => void;
+};
+
+export function UploadPanel({ onStructuredData }: UploadPanelProps) {
   const [file, setFile] = useState<File | null>(null);
   const { isBusy, setStatus } = useAppContext();
   const runAction = useAsyncAction();
-  const fileLabel = useMemo(() => file?.name ?? "Choose PDF, TXT, DOCX, image, or audio", [file]);
+  const fileLabel = useMemo(() => file?.name ?? "Choose a document, audio, video, or any file", [file]);
 
   async function submitUpload() {
     if (!file) {
@@ -19,6 +23,7 @@ export function UploadPanel() {
     await runAction("Uploading and indexing document...", async () => {
       try {
         const data = await uploadDocument(file);
+        onStructuredData(formatStructuredData(data.structured_data));
         setStatus(data.message ?? "Document uploaded successfully.");
       } catch {
         setStatus("Could not upload the document. Check that the FastAPI backend is running.");
@@ -40,7 +45,7 @@ export function UploadPanel() {
         id="document"
         className="sr-only"
         type="file"
-        accept=".pdf,.txt,.md,.docx,image/*,audio/*"
+        accept=".pdf,.txt,.pptx,image/*,audio/*,video/*"
         onChange={(event) => setFile(event.target.files?.[0] ?? null)}
       />
       <button className="primary-button" disabled={isBusy} onClick={submitUpload}>
@@ -49,4 +54,12 @@ export function UploadPanel() {
       </button>
     </section>
   );
+}
+
+function formatStructuredData(data?: StructuredUploadData) {
+  if (!data) {
+    return "Upload completed, but no structured data was returned.";
+  }
+
+  return JSON.stringify(data, null, 2);
 }
