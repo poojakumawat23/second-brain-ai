@@ -1,0 +1,16 @@
+{
+  "name": "Second Brain AI",
+  "short_name": "Second Brain",
+  "description": "Offline-first personal knowledge assistant for document search, summaries, and chat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}
