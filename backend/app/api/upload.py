@@ -35,10 +35,10 @@ async def upload_document(file: UploadFile = File(...)):
             "filename": file.filename,
             "file_path": file_path,
             "text_length": len(cleaned_text),
-            "text_preview": cleaned_text[:1000],
-            "supported_formats": ["pdf", "txt", "pptx"]
             "chunks_created": len(chunks),
-            "first_chunk": chunks[0] if chunks else ""
+            "text_preview": cleaned_text[:1000],
+            "first_chunk": chunks[0] if chunks else "",
+            "supported_formats": ["pdf", "txt", "pptx"]
         }
 
     except ValueError as error:
