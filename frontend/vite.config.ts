@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173,
     host: "0.0.0.0",
     proxy: {
-      "/upload": "http://localhost:8000",
+      "/documents": "http://localhost:8000",
       "/chat": "http://localhost:8000",
       "/search": "http://localhost:8000",
       "/summary": "http://localhost:8000",
