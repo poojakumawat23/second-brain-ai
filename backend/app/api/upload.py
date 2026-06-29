@@ -8,7 +8,7 @@ from app.database.sqlite import save_chunks, save_document
 from app.parser.parser_factory import extract_text
 from app.preprocessing.chunker import chunk_text
 from app.preprocessing.cleaner import clean_text
-
+from app.services.structured_extractor import extract_structured_data
 router = APIRouter(
     prefix="/documents",
     tags=["Documents"]
@@ -70,6 +70,7 @@ async def upload_document(file: UploadFile = File(...)):
         extracted_text = extract_text(file_path)
         cleaned_text = clean_text(extracted_text)
         chunks = chunk_text(cleaned_text)
+        structured_data = extract_structured_data(cleaned_text)
         file_type = extension.lstrip(".")
 
         document_id = save_document(
@@ -98,6 +99,7 @@ async def upload_document(file: UploadFile = File(...)):
             "message": "File uploaded and converted into structured data.",
             "structured_data": structured_data,
             "supported_text_formats": sorted(SUPPORTED_TEXT_EXTENSIONS)
+            "structured_data": structured_data,
         }
 
     except Exception as error:
