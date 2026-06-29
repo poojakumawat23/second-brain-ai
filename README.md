@@ -1,314 +1,199 @@
-# 🧠 Second Brain AI
+# 🧠 Second Brain AI – Offline Intelligent Knowledge Organizer
 
-> **Your Personal AI Knowledge Assistant**
+**Build AI that runs anywhere.**
 
-An **offline-first AI-powered knowledge management system** that helps users organize, search, and interact with their personal knowledge using Natural Language Processing and Retrieval-Augmented Generation (RAG).
+Second Brain AI is an **offline-first, CPU-powered knowledge management assistant** that transforms unstructured documents into structured, searchable knowledge. Instead of relying on cloud services, it performs document parsing, preprocessing, structured extraction, and local storage entirely on the user's device.
 
-Instead of manually searching through folders, notes, PDFs, images, or recordings, users can simply ask questions, retrieve information instantly, generate summaries, create flashcards, and build a long-term knowledge base.
-
----
-
-# 📖 Table of Contents
-
-* Overview
-* Problem Statement
-* Solution
-* Features
-* Workflow
-* System Architecture
-* Tech Stack
-* Project Structure
-* Installation
-* Usage
-* API Endpoints
-* Future Scope
-* Team Members
-* License
+The application accepts documents such as **PDF, PPTX, and TXT files**, extracts meaningful information, converts it into structured data, stores it locally, and prepares it for intelligent offline retrieval—all without requiring an internet connection.
 
 ---
 
-# 📌 Overview
+# 🚀 Problem Statement
 
-People consume information from many different sources every day, including:
+Managing large numbers of documents is difficult because information is scattered across PDFs, presentations, and text files. Searching manually consumes time, and most AI-powered knowledge management systems depend on cloud APIs, making them unusable in environments with limited or no internet connectivity.
 
-* PDFs
-* Research papers
-* Class notes
-* Books
-* Images
-* Audio recordings
-* Videos
-* Meeting notes
-* Personal ideas
-
-Most of this information becomes difficult to organize and even harder to retrieve later.
-
-Second Brain AI solves this problem by creating a centralized AI-powered knowledge system that understands your documents and lets you interact with them using natural language.
-
----
-
-# 🎯 Problem Statement
-
-Managing personal knowledge is becoming increasingly difficult because information is spread across multiple platforms.
-
-Traditional search systems rely on exact keywords and folder structures, making it hard to retrieve meaningful information.
-
-Users often spend significant time searching for notes they already have instead of using that knowledge effectively.
+Second Brain AI solves this problem by creating an offline digital knowledge base that automatically extracts structured information from uploaded documents using CPU-only processing.
 
 ---
 
 # 💡 Solution
 
-Second Brain AI transforms personal documents into an intelligent knowledge base.
+Second Brain AI processes documents locally and converts them into structured knowledge that can be stored, searched, and reused.
 
-The system:
+The workflow includes:
 
-* Extracts text from uploaded files
-* Creates semantic embeddings
-* Stores them in a vector database
-* Retrieves relevant information using RAG
-* Generates accurate AI responses using a local language model
+* Upload local documents
+* Extract document text
+* Clean and preprocess content
+* Split into semantic chunks
+* Store document metadata and chunks in SQLite
+* Generate structured JSON
+* Enable offline retrieval and future knowledge search
 
-Users can simply ask questions like:
-
-> "Summarize my Machine Learning notes."
-
-> "What were the action items from yesterday's meeting?"
-
-> "Generate interview questions from my resume."
+No cloud APIs are required for the core workflow.
 
 ---
 
 # ✨ Features
 
-## 📂 Document Upload
+✅ Offline-first architecture
 
-Supports multiple file formats:
+✅ CPU-only processing
+
+✅ Local document parsing
+
+✅ PDF support
+
+✅ PPTX support
+
+✅ TXT support
+
+✅ Automatic text cleaning
+
+✅ Intelligent document chunking
+
+✅ SQLite local database
+
+✅ Structured JSON generation
+
+✅ Local document metadata storage
+
+✅ Chunk storage for retrieval
+
+✅ FastAPI REST API
+
+✅ Swagger API documentation
+
+✅ Frontend integration support
+
+---
+
+# 🧠 How It Works
+
+```text
+Documents (PDF / PPTX / TXT)
+             │
+             ▼
+     Local Document Parser
+             │
+             ▼
+      Text Preprocessing
+(Cleaning + Normalization)
+             │
+             ▼
+      Intelligent Chunking
+             │
+             ▼
+      Structured Extraction
+             │
+             ▼
+        SQLite Database
+             │
+             ▼
+ Structured Knowledge Records
+             │
+      ├────────► JSON Output
+      │
+      └────────► Offline Retrieval
+```
+
+---
+
+# 📥 Input
+
+Supported document formats:
 
 * PDF
-* DOCX
+* PPTX
 * TXT
-* Markdown
-* Images
-* Audio
-* Video Transcripts
-
----
-
-## 📄 Smart Text Extraction
-
-Automatically extracts content using:
-
-* PDF Parser
-* OCR
-* Speech-to-Text
-* Document Readers
-
----
-
-## 🤖 AI Chat
-
-Chat directly with uploaded documents.
-
-Examples:
-
-* Explain this chapter
-* Summarize this research paper
-* What is the conclusion?
-* Compare these two PDFs
-
----
-
-## 🔍 Semantic Search
-
-Search by meaning rather than exact keywords.
-
----
-
-## 📚 AI Summaries
-
-Generate:
-
-* Short summaries
-* Detailed summaries
-* Bullet points
-* Key concepts
-
----
-
-## 🧠 Long-Term Memory
-
-Remember important information.
 
 Example:
 
-Remember my startup idea.
+```
+ResearchPaper.pdf
+```
 
-Later:
+or
 
-Continue working on my startup idea.
+```
+OperatingSystemsNotes.pptx
+```
 
----
+or
 
-## 📝 Flashcard Generator
-
-Automatically generates revision flashcards.
-
----
-
-## ❓ Quiz Generator
-
-Creates MCQs and practice questions.
-
----
-
-## 🏷 Smart Tagging
-
-Automatically categorizes uploaded content.
-
----
-
-## 🗺 Knowledge Graph
-
-Visualizes relationships between ideas.
-
----
-
-## 📅 Daily Dashboard
-
-Displays:
-
-* Recent uploads
-* Pending tasks
-* Frequently accessed notes
-* AI recommendations
-
----
-
-## 🔒 Offline-First
-
-Runs locally without requiring an internet connection.
-
----
-
-# ⚙ Workflow
-
-```text
-User Uploads Files
-        │
-        ▼
-Document Parsing
-        │
-        ▼
-Text Extraction
-        │
-        ▼
-Chunking
-        │
-        ▼
-Embedding Generation
-        │
-        ▼
-FAISS Vector Database
-        │
-        ▼
-Retrieve Relevant Chunks
-        │
-        ▼
-Local LLM
-        │
-        ▼
-AI Response
+```
+notes.txt
 ```
 
 ---
 
-# 🏗 System Architecture
+# 📤 Output
 
-```text
-                  User
-                    │
-                    ▼
-          Upload Documents
-                    │
-                    ▼
-        Document Processing Layer
-     ┌──────────┬───────────┬──────────┐
-     ▼          ▼           ▼
-   PDF Parser   OCR      Speech-to-Text
-     │          │           │
-     └──────────┴───────────┘
-                │
-                ▼
-         Text Extraction
-                │
-                ▼
-          Text Chunking
-                │
-                ▼
-      Embedding Generation
-                │
-                ▼
-        FAISS Vector Store
-                │
-                ▼
-        RAG Retrieval Engine
-                │
-                ▼
-      Local Language Model
-                │
-                ▼
-          AI Generated Answer
+Example Structured JSON
+
+```json
+{
+  "document_name": "ResearchPaper.pdf",
+  "document_type": "PDF",
+  "text_length": 12584,
+  "chunks_created": 18,
+  "structured_data": {
+    "title": "Artificial Intelligence",
+    "summary": "Introduction to AI concepts...",
+    "key_points": [
+      "Machine Learning",
+      "Neural Networks",
+      "Computer Vision"
+    ]
+  }
+}
 ```
 
 ---
 
-# 🛠 Tech Stack
+# 🛠️ Tech Stack
 
 ## Frontend
 
-* React
+* React.js
 * Vite
-* TypeScript
 * Tailwind CSS
-* Shadcn UI
+* JavaScript
+* Fetch API
 
 ## Backend
 
 * FastAPI
 * Python
 
-## AI
+## AI Processing
 
-* LangChain
-* LlamaIndex
-* Sentence Transformers
+* Local CPU Processing
+* Offline Structured Extraction
 
-## Local LLM
+## Document Parsing
 
-* Llama.cpp
-* Ollama
+* PyMuPDF
+* python-pptx
+* Built-in TXT Parser
 
-## Vector Database
+## Preprocessing
 
-* FAISS
-
-## OCR
-
-* Tesseract OCR
-
-## Speech Recognition
-
-* Whisper.cpp
+* Custom Text Cleaner
+* Document Chunking
 
 ## Database
 
 * SQLite
 
-## Document Parsing
+## Storage
 
-* PyMuPDF
-* python-docx
+* Local File Storage
+
+## API
+
+* FastAPI REST API
+* Swagger UI
 
 ---
 
@@ -317,68 +202,60 @@ AI Response
 ```text
 second-brain-ai/
 │
-├── README.md
-├── LICENSE
-├── .gitignore
-├── requirements.txt
-├── docker-compose.yml
-├── Dockerfile
-├── .env.example
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── context/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   ├── styles/
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── package.json
-│   └── vite.config.ts
-│
 ├── backend/
 │   ├── app/
 │   │   ├── api/
+│   │   │   └── upload.py
+│   │   │
+│   │   ├── database/
+│   │   │   └── sqlite.py
+│   │   │
 │   │   ├── parser/
-│   │   ├── rag/
+│   │   │   ├── parser_factory.py
+│   │   │   ├── pdf_parser.py
+│   │   │   ├── pptx_parser.py
+│   │   │   └── txt_parser.py
+│   │   │
+│   │   ├── preprocessing/
+│   │   │   ├── cleaner.py
+│   │   │   └── chunker.py
+│   │   │
+│   │   ├── services/
+│   │   │   └── structured_extractor.py
+│   │   │
+│   │   ├── schemas/
+│   │   ├── embeddings/
 │   │   ├── vectordb/
 │   │   ├── llm/
-│   │   ├── speech/
 │   │   ├── ocr/
-│   │   ├── memory/
-│   │   ├── auth/
-│   │   ├── database/
+│   │   ├── speech/
 │   │   ├── utils/
+│   │   ├── config.py
 │   │   └── main.py
 │   │
 │   ├── uploads/
-│   ├── vector_store/
 │   ├── database/
+│   │   └── second_brain.db
 │   └── requirements.txt
 │
-├── models/
-├── data/
-├── docs/
-├── scripts/
-└── tests/
+├── frontend/
+│
+├── README.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── LICENSE
+├── .pre-commit-config.yaml
+└── .gitignore
 ```
 
 ---
 
-# 🚀 Installation
+# ⚙️ Installation
 
 ## Clone Repository
 
 ```bash
-git clone https://github.com/your-username/second-brain-ai.git
-```
-
-```bash
+git clone https://code.swecha.org/Pooja_kumawat/second-brain-ai.git
 cd second-brain-ai
 ```
 
@@ -386,18 +263,24 @@ cd second-brain-ai
 
 ## Backend Setup
 
+Create virtual environment
+
 ```bash
-cd backend
-
 python -m venv venv
-
-source venv/bin/activate
 ```
 
-Windows
+Activate
+
+### Windows
 
 ```bash
 venv\Scripts\activate
+```
+
+### Linux/macOS
+
+```bash
+source venv/bin/activate
 ```
 
 Install dependencies
@@ -406,7 +289,7 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
-Run FastAPI
+Run backend
 
 ```bash
 uvicorn app.main:app --reload
@@ -414,108 +297,94 @@ uvicorn app.main:app --reload
 
 ---
 
-## Frontend Setup
+## Frontend
 
 ```bash
 cd frontend
-```
-
-```bash
 npm install
-```
-
-```bash
 npm run dev
 ```
 
 ---
 
-# 🚀 Usage
+# 📸 Demo Workflow
 
-1. Upload your documents.
-2. AI extracts the text.
-3. Documents are indexed into FAISS.
-4. Ask questions naturally.
-5. Receive accurate AI-powered answers.
-6. Generate summaries, flashcards, quizzes, and notes.
-
----
-
-# 🌐 API Endpoints
-
-| Method | Endpoint      | Description          |
-| ------ | ------------- | -------------------- |
-| POST   | `/upload`     | Upload documents     |
-| POST   | `/chat`       | Chat with documents  |
-| GET    | `/search`     | Semantic search      |
-| GET    | `/notes`      | Retrieve notes       |
-| POST   | `/summary`    | Generate summaries   |
-| POST   | `/quiz`       | Generate quiz        |
-| POST   | `/flashcards` | Generate flashcards  |
-| GET    | `/history`    | Conversation history |
+1. Upload PDF, PPTX, or TXT document.
+2. Local parser extracts document text.
+3. Text is cleaned and normalized.
+4. Content is divided into chunks.
+5. Metadata and chunks are stored in SQLite.
+6. Structured JSON is generated.
+7. Knowledge becomes available for offline retrieval.
 
 ---
 
-# 🔮 Future Scope
+# 🎯 Hackathon Compatibility
 
-* AI Agent Automation
-* Calendar Integration
-* Email Integration
-* Browser Extension
-* Mobile Application
-* Voice Assistant
-* Knowledge Graph Visualization
-* Cloud Synchronization
-* Multi-language Support
-* Team Collaboration
-* AI Study Planner
-* Smart Reminders
+## ✔ CPU-First
+
+* Runs entirely on CPU
+* No GPU required
+* No CUDA
+
+## ✔ Offline-First
+
+* No cloud APIs
+* Local processing only
+* Works without internet
+
+## ✔ Structured Output
+
+Converts unstructured documents into structured JSON and stores them in SQLite.
+
+## ✔ Local Storage
+
+* SQLite database
+* Local uploads
+* Local knowledge storage
+
+## ✔ Open Source
+
+Licensed under GNU AGPL v3.0.
 
 ---
 
-# 👥 Team Members
+# 🚀 Future Enhancements
 
-| Name              | Role                              |
-| ----------------- | --------------------------------- |
-| **Pooja Kumawat** | AI Backend, RAG Pipeline, FastAPI |
-| **Akshitha**      | Frontend Development, UI/UX       |
+* Offline semantic search
+* FAISS vector database
+* Local embedding generation
+* Knowledge graph visualization
+* Flashcard generation
+* Quiz generation
+* OCR for scanned documents
+* Audio transcription
+* Local LLM integration (llama.cpp)
+* Multi-document question answering
+* Offline chatbot
+* Progressive Web App (PWA)
 
 ---
 
-# 🤝 Contributing
+# 👥 Team
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Commit your changes.
-4. Push to your branch.
-5. Open a Merge Request.
+**Team Name:** Second Brain AI
+
+### Members
+
+* Pooja Kumawat
+* Akshitha
 
 ---
 
 # 📄 License
 
-This project is licensed under the **MIT License**.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+
+See the **LICENSE** file for details.
 
 ---
 
-# 🙏 Acknowledgements
+# ⭐ Why Second Brain AI?
 
-* FastAPI
-* React
-* FAISS
-* LangChain
-* LlamaIndex
-* PyMuPDF
-* Sentence Transformers
-* Ollama
-* Llama.cpp
-* Whisper.cpp
-* Tesseract OCR
-
----
-
-## ⭐ Why Second Brain AI?
-
-Second Brain AI is designed to help students, developers, researchers, and professionals build a **personal AI-powered knowledge repository** that works offline, respects privacy, and makes information retrieval effortless.
-
-> **"Your knowledge deserves a better memory."**
+Second Brain AI demonstrates that intelligent document understanding does not require cloud infrastructure. By combining offline document parsing, structured knowledge extraction, SQLite storage, and CPU-first processing, it provides a practical AI-powered knowledge management solution that continues to work even when the internet is unavailable.
