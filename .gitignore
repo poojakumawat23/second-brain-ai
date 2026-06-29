@@ -1,11 +1,11 @@
 __pycache__/
 *.py[cod]
-.venv/
 venv/
-database/*.db
-backend/database/*.db
-uploads/
-backend/uploads/
+.venv/
 .env
+backend/uploads/
+backend/database/*.db
+database/*.db
 node_modules/
 dist/
+.DS_Store
