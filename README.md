@@ -247,6 +247,16 @@ second-brain-ai/
 ├── .pre-commit-config.yaml
 └── .gitignore
 ```
+## CPU-First Runtime
+
+Second Brain AI runs core processing locally on CPU.
+
+- Runtime: Python + FastAPI
+- AI processing: rule-based offline structured extractor
+- Storage: SQLite
+- GPU/CUDA: Not used
+- Cloud APIs: Not used
+- Internet: Not required for core upload, parsing, chunking, extraction, and storage
 
 ---
 
