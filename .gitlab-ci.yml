@@ -76,11 +76,11 @@ lint_check:
     - ruff check .
 
 type_check:
-  stage: quality_checks
+  stage: type_check
   script:
     - cd backend
     - pip install mypy
-    - mypy app --ignore-missing-imports
+    - mypy app --ignore-missing-imports --explicit-package-bases
 
 security_scan:
   stage: quality_checks
