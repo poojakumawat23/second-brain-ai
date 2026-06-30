@@ -81,12 +81,10 @@ lint_check:
 
 type_check:
   stage: type_check
-  allow_failure: true
   script:
-    - cd backend
-    - pip install mypy
-    - python -m mypy app --ignore-missing-imports --explicit-package-bases
-
+    - cd frontend
+    - npm install
+    - npx tsc --noEmit
 security_scan:
   stage: security
   script:
