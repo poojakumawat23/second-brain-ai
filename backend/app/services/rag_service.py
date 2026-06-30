@@ -135,10 +135,24 @@ class RAGService:
     def _prompt_language(self, language: str) -> str:
         normalized_language = self._normalize_language(language)
         if normalized_language == "hindi":
-            return "Hindi using Devanagari script"
+            return (
+                "Hindi only, using Devanagari script. Do not answer in English "
+                "except for file names, product names, or code terms."
+            )
         if normalized_language == "telugu":
-            return "Telugu using Telugu script"
-        return "English"
+            return (
+                "Telugu only, using Telugu script. Do not answer in English "
+                "except for file names, product names, or code terms."
+            )
+        return "English only"
+
+    def _uses_selected_language(self, answer: str, language: str) -> bool:
+        normalized_language = self._normalize_language(language)
+        if normalized_language == "hindi":
+            return any("\u0900" <= character <= "\u097f" for character in answer)
+        if normalized_language == "telugu":
+            return any("\u0c00" <= character <= "\u0c7f" for character in answer)
+        return True
 
     def _filename_answer(self, filename: str, language: str) -> str:
         pdf_name = Path(filename).stem
@@ -165,6 +179,14 @@ class RAGService:
         if normalized_language == "telugu":
             return "\u0c32\u0c4b\u0c15\u0c32\u0c4d LLM \u0c06\u0c2b\u0c4d\u0c32\u0c48\u0c28\u0c4d\u0c32\u0c4b \u0c09\u0c02\u0c26\u0c3f, \u0c15\u0c3e\u0c2c\u0c1f\u0c4d\u0c1f\u0c3f \u0c28\u0c47\u0c28\u0c41 \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c2e\u0c48\u0c28 \u0c38\u0c2e\u0c3e\u0c27\u0c3e\u0c28\u0c02 \u0c07\u0c35\u0c4d\u0c35\u0c32\u0c47\u0c28\u0c41."
         return "Local LLM is offline, so I cannot give an accurate answer."
+
+    def _wrong_language_answer(self, language: str) -> str:
+        normalized_language = self._normalize_language(language)
+        if normalized_language == "hindi":
+            return "\u092e\u0949\u0921\u0932 \u0928\u0947 \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u0909\u0924\u094d\u0924\u0930 \u0928\u0939\u0940\u0902 \u0926\u093f\u092f\u093e, \u0907\u0938\u0932\u093f\u090f \u092e\u0948\u0902 \u0907\u0938\u0947 \u0938\u091f\u0940\u0915 \u0928\u0939\u0940\u0902 \u092e\u093e\u0928 \u0938\u0915\u0924\u093e\u0964"
+        if normalized_language == "telugu":
+            return "\u0c2e\u0c4b\u0c21\u0c32\u0c4d \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41\u0c32\u0c4b \u0c38\u0c2e\u0c3e\u0c27\u0c3e\u0c28\u0c02 \u0c07\u0c35\u0c4d\u0c35\u0c32\u0c47\u0c26\u0c41, \u0c15\u0c3e\u0c2c\u0c1f\u0c4d\u0c1f\u0c3f \u0c26\u0c40\u0c28\u0c3f\u0c28\u0c3f \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c2e\u0c48\u0c28\u0c26\u0c3f\u0c17\u0c3e \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c32\u0c47\u0c28\u0c41."
+        return "The model did not answer in the selected language."
 
     def answer_question(
         self,
@@ -218,7 +240,7 @@ class RAGService:
             prompt = (
                 "You are Second Brain AI, a helpful personal knowledge assistant.\n"
                 f"{scope_instruction}\n"
-                f"Answer in {self._prompt_language(language)}.\n"
+                f"Language rule: {self._prompt_language(language)}.\n"
                 "Answer only if the context clearly supports it. "
                 "If the context does not clearly contain the answer, say you cannot find it in the document. "
                 "Give one short, accurate sentence with the direct solution only. "
@@ -233,6 +255,8 @@ class RAGService:
             answer = self.llm.generate(prompt)
             if not answer:
                 answer = self._offline_answer(language)
+            elif not self._uses_selected_language(answer, language):
+                answer = self._wrong_language_answer(language)
 
             return {
                 "answer": answer,
