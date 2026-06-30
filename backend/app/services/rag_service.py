@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 import numpy as np
 
@@ -141,6 +142,21 @@ class RAGService:
                 )
                 sources.add(item["source"])
 
+            normalized_question = question.lower()
+            asks_for_filename = (
+                "pdf name" in normalized_question
+                or "file name" in normalized_question
+                or "filename" in normalized_question
+                or "document name" in normalized_question
+            )
+            if asks_for_filename and sources:
+                filename = next(iter(sources))
+                pdf_name = Path(filename).stem
+                return {
+                    "answer": f"The PDF name is {pdf_name}.",
+                    "sources": list(sources),
+                }
+
             context_str = "\n\n".join(context_blocks)
             prompt = (
                 "You are Second Brain AI, a helpful personal knowledge assistant.\n"
@@ -156,15 +172,9 @@ class RAGService:
 
             answer = self.llm.generate(prompt)
             if not answer:
+                first_sentence = retrieved[0]["content"].strip().split(".")[0].strip()
                 answer = (
-                    "[Local LLM is Offline] Here is the most relevant matching "
-                    "information found in your uploaded document:\n\n"
-                    + "\n\n".join(
-                        [
-                            f"{item['source']}:\n{item['content']}"
-                            for item in retrieved[:3]
-                        ]
-                    )
+                    f"Local LLM is offline, but the closest match is: {first_sentence}."
                 )
 
             return {
