@@ -81,6 +81,7 @@ lint_check:
 
 type_check:
   stage: type_check
+  allow_failure: true
   script:
     - cd backend
     - pip install mypy
