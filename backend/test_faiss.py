@@ -1,13 +1,12 @@
 from app.embeddings.embedding_model import EmbeddingModel
 from app.vectordb.faiss_manager import FAISSManager
 
-
 model = EmbeddingModel()
 
 chunks = [
     "Artificial Intelligence is used to build smart systems.",
     "Machine Learning helps computers learn from data.",
-    "Python is a programming language."
+    "Python is a programming language.",
 ]
 
 embeddings = model.encode(chunks)

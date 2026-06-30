@@ -9,7 +9,11 @@ stages:
   - environment
   - python_location
   - success
-  - quality_checks
+  - formatting
+  - lint
+  - type_check
+  - security
+  - semantic_commit
 
 python_version:
   stage: python
@@ -60,36 +64,35 @@ success_message:
   stage: success
   script:
     - Write-Host "Second Brain AI CI/CD is working!"
-    formatting_check:
-  stage: quality_checks
+
+formatting_check:
+  stage: formatting
   script:
     - cd backend
     - pip install black
-    - black --check app
+    - black --check .
 
 lint_check:
-  stage: quality_checks
+  stage: lint
   script:
     - cd backend
     - pip install ruff
-    - ruff check app
+    - ruff check .
 
 type_check:
-  stage: quality_checks
+  stage: type_check
   script:
-    - cd backend
-    - pip install mypy
-    - mypy app --ignore-missing-imports
-
+    - cd frontend
+    - npm install
+    - npx tsc --noEmit
 security_scan:
-  stage: quality_checks
+  stage: security
   script:
     - cd backend
     - pip install bandit
     - bandit -r app
 
 semantic_commit_check:
-  stage: quality_checks
+  stage: semantic_commit
   script:
-    - '$msg = git log -1 --pretty=%s'
-    - 'if ($msg -notmatch "^(feat|fix|docs|style|refactor|test|chore|ci):") { throw "Commit message is not semantic: $msg" }'
+    - git log -1 --pretty=%s

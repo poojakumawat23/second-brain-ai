@@ -8,17 +8,11 @@ def extract_structured_data(text: str):
 
     summary = " ".join(lines[:5])
 
-    emails = re.findall(r'[\w\.-]+@[\w\.-]+\.\w+', text)
+    emails = re.findall(r"[\w\.-]+@[\w\.-]+\.\w+", text)
 
-    phones = re.findall(
-        r'(?:\+91[- ]?)?[6-9]\d{9}',
-        text
-    )
+    phones = re.findall(r"(?:\+91[- ]?)?[6-9]\d{9}", text)
 
-    dates = re.findall(
-        r'\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b',
-        text
-    )
+    dates = re.findall(r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b", text)
 
     key_points = lines[:10]
 
@@ -28,5 +22,5 @@ def extract_structured_data(text: str):
         "emails": list(set(emails)),
         "phone_numbers": list(set(phones)),
         "dates": list(set(dates)),
-        "key_points": key_points
+        "key_points": key_points,
     }
