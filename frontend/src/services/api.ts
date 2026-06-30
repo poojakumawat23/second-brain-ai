@@ -42,7 +42,7 @@ export async function uploadDocument(file: File) {
   return parseResponse<UploadResponse>(response);
 }
 
-export async function askDocumentQuestion(question: string) {
+export async function askDocumentQuestion(question: string, documentId?: number | null) {
   const response = await fetch(`${API_BASE_URL}/chat`, {
     method: "POST",
     headers: {
@@ -50,6 +50,7 @@ export async function askDocumentQuestion(question: string) {
     },
     body: JSON.stringify({
       question,
+      document_id: documentId ?? null,
     }),
   });
 

@@ -7,9 +7,10 @@ import { formatSources } from "../utils/formatters";
 
 type ChatPanelProps = {
   onAnswer: (answer: string) => void;
+  documentId?: number | null;
 };
 
-export function ChatPanel({ onAnswer }: ChatPanelProps) {
+export function ChatPanel({ onAnswer, documentId }: ChatPanelProps) {
   const [question, setQuestion] = useState("");
   const { isBusy, setStatus } = useAppContext();
   const runAction = useAsyncAction();
@@ -20,9 +21,14 @@ export function ChatPanel({ onAnswer }: ChatPanelProps) {
       return;
     }
 
+    if (!documentId) {
+      setStatus("Please upload a document before asking questions.");
+      return;
+    }
+
     await runAction("Retrieving context and generating an answer...", async () => {
       try {
-        const data = await askDocumentQuestion(question);
+        const data = await askDocumentQuestion(question, documentId);
         onAnswer(`${data.answer ?? "No answer returned."}${formatSources(data.sources)}`);
         setStatus("Answer generated.");
       } catch {

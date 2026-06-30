@@ -9,16 +9,20 @@ import { type StructuredUploadData } from "../services/api";
 export function Dashboard() {
   const [structuredData, setStructuredData] = useState<StructuredUploadData | null>(null);
   const [chatAnswer, setChatAnswer] = useState<string>("");
+  const handleStructuredData = (data: StructuredUploadData | null) => {
+    setStructuredData(data);
+    setChatAnswer("");
+  };
 
   return (
     <AppShell
       sidebar={
-        <UploadPanel onStructuredData={setStructuredData} />
+        <UploadPanel onStructuredData={handleStructuredData} />
       }
     >
       <div className="workspace-layout">
         <div className="workspace-column main-chat-column">
-          <ChatPanel onAnswer={setChatAnswer} />
+          <ChatPanel onAnswer={setChatAnswer} documentId={structuredData?.document_id} />
           {chatAnswer && <ResultPanel content={chatAnswer} />}
         </div>
         <div className="workspace-column metadata-column">
