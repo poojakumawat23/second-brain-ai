@@ -1,27 +1,31 @@
 stages:
-  - verify
+  - python
+  - pip
+  - git
+  - backend
+  - frontend
 
 python_version:
-  stage: verify
+  stage: python
   script:
     - python --version
 
 pip_version:
-  stage: verify
+  stage: pip
   script:
     - pip --version
 
 git_version:
-  stage: verify
+  stage: git
   script:
     - git --version
 
-backend_exists:
-  stage: verify
+backend_check:
+  stage: backend
   script:
     - Test-Path backend
 
-frontend_exists:
-  stage: verify
+frontend_check:
+  stage: frontend
   script:
     - Test-Path frontend
