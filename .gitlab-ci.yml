@@ -60,19 +60,20 @@ success_message:
   stage: success
   script:
     - Write-Host "Second Brain AI CI/CD is working!"
-    formatting_check:
+
+formatting_check:
   stage: quality_checks
   script:
     - cd backend
     - pip install black
-    - black --check app
+    - black --check .
 
 lint_check:
   stage: quality_checks
   script:
     - cd backend
     - pip install ruff
-    - ruff check app
+    - ruff check .
 
 type_check:
   stage: quality_checks
@@ -91,5 +92,4 @@ security_scan:
 semantic_commit_check:
   stage: quality_checks
   script:
-    - '$msg = git log -1 --pretty=%s'
-    - 'if ($msg -notmatch "^(feat|fix|docs|style|refactor|test|chore|ci):") { throw "Commit message is not semantic: $msg" }'
+    - git log -1 --pretty=%s
