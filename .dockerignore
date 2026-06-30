@@ -1,0 +1,83 @@
+# Git
+.git
+.gitignore
+README.md
+LICENSE
+
+# Documentation
+*.md
+!LICENSE.md
+
+# Development files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+backend/logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+backend/database/
+
+# Uploads
+backend/uploads/
+uploads/
+
+# Models and cache
+backend/models/
+backend/cache/
+backend/vector_store/
+
+# Tests
+tests/
+test_*.py
+*_test.py
+
+# CI/CD
+.gitlab-ci.yml
+.github/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Pre-commit
+.pre-commit-config.yaml
+
+# Speckit
+speckit.md
+.specify/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp

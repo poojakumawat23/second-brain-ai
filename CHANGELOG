@@ -21,6 +21,21 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 * Backend REST API using FastAPI.
 * CORS support for frontend integration.
 * API documentation with Swagger.
+* QR code authentication system with Telegram bot integration.
+* Secure passwordless authentication using Telegram.
+* Real-time QR code status polling.
+* Session management with 5-minute expiration.
+* Cryptographically secure token generation.
+* Automatic cleanup of expired sessions.
+* User-friendly authentication UI with instructions.
+* Comprehensive authentication documentation (AUTHENTICATION.md).
+* User manual (USER_MANUAL.md).
+* Contributing guidelines (CONTRIBUTING.md).
+* Security policy (SECURITY.md).
+* Code of Conduct (CODE_OF_CONDUCT.md).
+* AGENTS.md for AI agent guidance.
+* EditorConfig for consistent code styling.
+* Docker ignore file for optimized Docker builds.
 
 ### Changed
 
@@ -28,6 +43,8 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 * Refactored database operations.
 * Enhanced parser structure for maintainability.
 * Optimized preprocessing pipeline.
+* Updated README.md with authentication feature.
+* Enhanced project documentation.
 
 ### Fixed
 
