@@ -6,6 +6,26 @@ export type ChatResponse = {
   sources?: string[];
 };
 
+export type QRCodeResponse = {
+  session_id: string;
+  qr_code_data: string;
+  expires_in: number;
+};
+
+export type SessionStatusResponse = {
+  session_id: string;
+  is_verified: boolean;
+  is_expired: boolean;
+  telegram_username: string | null;
+};
+
+export type AuthTokenResponse = {
+  access_token: string;
+  token_type: string;
+  user_id: number;
+  telegram_username: string | null;
+};
+
 export type StructuredUploadData = {
   filename?: string;
   file_path?: string;
@@ -74,4 +94,38 @@ async function parseResponse<T>(response: Response): Promise<T> {
   }
 
   return data as T;
+}
+
+export async function generateQRCode(): Promise<QRCodeResponse> {
+  const response = await fetch(`${API_BASE_URL}/auth/qr/generate`, {
+    method: "POST",
+  });
+
+  return parseResponse<QRCodeResponse>(response);
+}
+
+export async function getQRStatus(sessionId: string): Promise<SessionStatusResponse> {
+  const response = await fetch(`${API_BASE_URL}/auth/qr/status/${sessionId}`);
+
+  return parseResponse<SessionStatusResponse>(response);
+}
+
+export async function verifyQRCode(
+  sessionId: string,
+  telegramUserId: number,
+  telegramUsername: string
+): Promise<AuthTokenResponse> {
+  const response = await fetch(`${API_BASE_URL}/auth/qr/verify`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      session_id: sessionId,
+      telegram_user_id: telegramUserId,
+      telegram_username: telegramUsername,
+    }),
+  });
+
+  return parseResponse<AuthTokenResponse>(response);
 }

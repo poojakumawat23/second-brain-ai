@@ -375,6 +375,12 @@ Licensed under GNU AGPL v3.0.
 * Offline chatbot
 * Progressive Web App (PWA)
 
+## 🔐 Authentication
+
+Second Brain AI includes a QR code authentication system powered by a Telegram bot. Users can authenticate by scanning a QR code and clicking a button in Telegram, providing a secure and user-friendly login experience without passwords.
+
+For detailed authentication setup and usage instructions, see [AUTHENTICATION.md](AUTHENTICATION.md).
+
 ---
 
 # 👥 Team
