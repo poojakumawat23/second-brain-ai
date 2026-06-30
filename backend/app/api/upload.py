@@ -9,6 +9,7 @@ from app.parser.parser_factory import extract_text
 from app.preprocessing.chunker import chunk_text
 from app.preprocessing.cleaner import clean_text
 from app.services.structured_extractor import extract_structured_data
+from app.services.rag_service import rag_service
 
 router = APIRouter(
     prefix="/documents",
@@ -87,6 +88,12 @@ async def upload_document(file: UploadFile = File(...)):
 
         save_chunks(document_id, chunks)
 
+        rag_service.add_document_chunks(
+            document_id=document_id,
+            filename=file.filename,
+            chunks=chunks,
+        )
+
         structured_data = {
             **base_metadata,
             **extracted_structured_data,
@@ -99,7 +106,7 @@ async def upload_document(file: UploadFile = File(...)):
 
         return {
             "status": "Success",
-            "message": "File uploaded and converted into structured data.",
+            "message": "File uploaded, indexed, and converted into structured data.",
             "structured_data": structured_data,
             "supported_text_formats": sorted(SUPPORTED_TEXT_EXTENSIONS),
         }
