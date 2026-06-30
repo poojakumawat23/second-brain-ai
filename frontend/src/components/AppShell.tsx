@@ -1,6 +1,6 @@
-import { Brain, Database, Lock } from "lucide-react";
+import { Brain, Database, Languages, Lock, Moon, Sun } from "lucide-react";
 import type { ReactNode } from "react";
-import { useAppContext } from "../context/AppContext";
+import { useAppContext, type AppLanguage } from "../context/AppContext";
 
 type AppShellProps = {
   sidebar: ReactNode;
@@ -8,7 +8,8 @@ type AppShellProps = {
 };
 
 export function AppShell({ sidebar, children }: AppShellProps) {
-  const { status, isBusy } = useAppContext();
+  const { status, isBusy, theme, language, setTheme, setLanguage } = useAppContext();
+  const languages: AppLanguage[] = ["English", "Hindi", "Telugu"];
 
   return (
     <main className="app-shell">
@@ -47,7 +48,32 @@ export function AppShell({ sidebar, children }: AppShellProps) {
             <p className="eyebrow">AI workspace</p>
             <h2>Upload any file, review structured data, and ask questions.</h2>
           </div>
-          <span className="status-pill">{isBusy ? "Working..." : status}</span>
+          <div className="workspace-actions">
+            <label className="language-select">
+              <Languages size={16} />
+              <select
+                value={language}
+                onChange={(event) => setLanguage(event.target.value as AppLanguage)}
+                aria-label="Answer language"
+              >
+                {languages.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              className="icon-button"
+              type="button"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label="Toggle theme"
+              title="Toggle theme"
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+            <span className="status-pill">{isBusy ? "Working..." : status}</span>
+          </div>
         </header>
 
         {children}

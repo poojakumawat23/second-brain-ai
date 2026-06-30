@@ -7,12 +7,43 @@
   --color-border: #d9e1ec;
   --color-primary: #2563eb;
   --color-primary-soft: #e9f0fb;
+  --color-input: #ffffff;
+  --color-result: #101828;
+  --color-result-text: #e6edf7;
+  --color-drop-border: #adc0da;
+  --color-success-bg: #ecfdf5;
+  --color-success-text: #065f46;
+  --color-success-border: #a7f3d0;
+  --color-warning-bg: #fffbeb;
+  --color-warning-text: #92400e;
+  --color-warning-border: #fde68a;
 
-  color: #172033;
-  background: #f5f7fb;
+  color: var(--color-text);
+  background: var(--color-bg);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #10141f;
+  --color-panel: #171d2b;
+  --color-panel-soft: #1d2636;
+  --color-text: #edf2fb;
+  --color-muted: #aab6c8;
+  --color-border: #334057;
+  --color-primary: #60a5fa;
+  --color-primary-soft: #1e3a5f;
+  --color-input: #111827;
+  --color-result: #050814;
+  --color-result-text: #f8fafc;
+  --color-drop-border: #52637d;
+  --color-success-bg: #0f2f24;
+  --color-success-text: #bbf7d0;
+  --color-success-border: #166534;
+  --color-warning-bg: #39290b;
+  --color-warning-text: #fde68a;
+  --color-warning-border: #a16207;
 }
 
 * {
@@ -23,6 +54,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 button,
@@ -51,8 +84,8 @@ button:disabled {
   flex-direction: column;
   gap: 20px;
   padding: 24px;
-  background: #ffffff;
-  border-right: 1px solid #d9e1ec;
+  background: var(--color-panel);
+  border-right: 1px solid var(--color-border);
 }
 
 .brand {
@@ -67,8 +100,8 @@ button:disabled {
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: #e9f0fb;
-  color: #2563eb;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .brand h1,
@@ -86,7 +119,7 @@ button:disabled {
 
 .brand p {
   margin-top: 4px;
-  color: #657287;
+  color: var(--color-muted);
   font-size: 14px;
 }
 
@@ -94,9 +127,9 @@ button:disabled {
   display: grid;
   gap: 12px;
   padding: 16px;
-  border: 1px solid #d9e1ec;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fbfcff;
+  background: var(--color-panel-soft);
 }
 
 .section-title {
@@ -116,19 +149,19 @@ button:disabled {
   align-items: center;
   gap: 10px;
   padding: 14px;
-  border: 1px dashed #adc0da;
+  border: 1px dashed var(--color-drop-border);
   border-radius: 8px;
-  background: #ffffff;
-  color: #526176;
+  background: var(--color-input);
+  color: var(--color-muted);
 }
 
 input,
 textarea {
   width: 100%;
-  border: 1px solid #d9e1ec;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
-  color: #172033;
+  background: var(--color-input);
+  color: var(--color-text);
 }
 
 input {
@@ -155,21 +188,21 @@ textarea {
 
 .primary-button {
   border: 0;
-  background: #2563eb;
+  background: var(--color-primary);
   color: #ffffff;
 }
 
 .secondary-button {
-  border: 1px solid #b8c5d8;
-  background: #ffffff;
-  color: #172033;
+  border: 1px solid var(--color-border);
+  background: var(--color-input);
+  color: var(--color-text);
 }
 
 .trust-list {
   margin-top: auto;
   display: grid;
   gap: 10px;
-  color: #526176;
+  color: var(--color-muted);
   font-size: 14px;
 }
 
@@ -195,7 +228,7 @@ textarea {
 
 .eyebrow {
   margin-bottom: 10px;
-  color: #3662ad;
+  color: var(--color-primary);
   font-weight: 800;
 }
 
@@ -209,24 +242,63 @@ textarea {
   min-width: 180px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #e9f0fb;
-  color: #24456f;
+  background: var(--color-primary-soft);
+  color: var(--color-text);
   font-weight: 800;
   text-align: center;
 }
 
+.workspace-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.language-select {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-input);
+  color: var(--color-text);
+}
+
+.language-select select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  outline: 0;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-input);
+  color: var(--color-text);
+}
+
 .result-panel {
   min-height: 220px;
-  border: 1px solid #d9e1ec;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #101828;
+  background: var(--color-result);
   overflow: hidden;
 }
 
 .result-panel pre {
   margin: 0;
   padding: 18px;
-  color: #e6edf7;
+  color: var(--color-result-text);
   white-space: pre-wrap;
   overflow: auto;
   font-size: 15px;
@@ -252,7 +324,7 @@ textarea {
 
   .sidebar {
     border-right: 0;
-    border-bottom: 1px solid #d9e1ec;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .trust-list {
@@ -266,6 +338,15 @@ textarea {
 
   .status-pill {
     width: 100%;
+  }
+
+  .workspace-actions {
+    justify-content: stretch;
+  }
+
+  .language-select,
+  .status-pill {
+    flex: 1 1 180px;
   }
 
 }
@@ -389,15 +470,15 @@ textarea {
 }
 
 .status-success {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  border: 1px solid var(--color-success-border);
 }
 
 .status-warning {
-  background: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fde68a;
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border: 1px solid var(--color-warning-border);
 }
 
 .preview-container {
@@ -418,13 +499,13 @@ textarea {
   max-height: 180px;
   overflow-y: auto;
   padding: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--color-input);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   font-family: monospace;
   font-size: 12px;
   line-height: 1.5;
-  color: #334155;
+  color: var(--color-text);
   white-space: pre-wrap;
   word-break: break-word;
 }
