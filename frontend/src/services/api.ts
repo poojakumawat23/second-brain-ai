@@ -19,6 +19,15 @@ export type StructuredUploadData = {
   chunks_created?: number;
   text_preview?: string;
   chunks?: string[];
+  processing_status?: "Success" | "Stored" | "Error";
+  processing_message?: string;
+};
+
+export type UploadResponse = {
+  status?: "Success" | "Stored" | "Error";
+  message?: string;
+  structured_data?: StructuredUploadData;
+  supported_text_formats?: string[];
 };
 
 export async function uploadDocument(file: File) {
@@ -30,10 +39,7 @@ export async function uploadDocument(file: File) {
     body: formData,
   });
 
-  return parseResponse<{
-    message?: string;
-    structured_data?: StructuredUploadData;
-  }>(response);
+  return parseResponse<UploadResponse>(response);
 }
 
 export async function askDocumentQuestion(question: string) {
@@ -51,10 +57,15 @@ export async function askDocumentQuestion(question: string) {
 }
 
 async function parseResponse<T>(response: Response): Promise<T> {
+  const data = await response.json().catch(() => null);
+
   if (!response.ok) {
-    const text = await response.text();
-    throw new Error(text || `Request failed with status ${response.status}`);
+    const message =
+      data && typeof data === "object" && "detail" in data
+        ? String(data.detail)
+        : `Request failed with status ${response.status}`;
+    throw new Error(message);
   }
 
-  return response.json() as Promise<T>;
+  return data as T;
 }

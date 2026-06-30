@@ -24,6 +24,7 @@ export function StructuredDataPanel({ data }: StructuredDataPanelProps) {
   }
 
   const fileSizeKB = data.size_bytes ? (data.size_bytes / 1024).toFixed(1) : "0";
+  const isIndexed = Boolean(data.is_text_extractable && data.text_length && data.chunks_created);
 
   return (
     <section className="surface structured-data-panel" aria-live="polite">
@@ -59,15 +60,15 @@ export function StructuredDataPanel({ data }: StructuredDataPanelProps) {
       </div>
 
       <div className="extraction-status">
-        {data.is_text_extractable ? (
+        {isIndexed ? (
           <div className="status-success">
             <CheckCircle2 size={16} />
-            <span>Text indexed in SQLite and FAISS</span>
+            <span>{data.processing_message ?? "Text indexed in SQLite and FAISS"}</span>
           </div>
         ) : (
           <div className="status-warning">
             <AlertCircle size={16} />
-            <span>No text extracted (unsupported or binary file)</span>
+            <span>{data.processing_message ?? "No text extracted (unsupported or binary file)"}</span>
           </div>
         )}
       </div>
