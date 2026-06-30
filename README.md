@@ -7,6 +7,7 @@ Second Brain AI is an **offline-first, CPU-powered knowledge management assistan
 The application accepts documents such as **PDF, PPTX, and TXT files**, extracts meaningful information, converts it into structured data, stores it locally, and prepares it for intelligent offline retrieval—all without requiring an internet connection.
 
 ---
+#Live URL:- https://frontend-715yhrxm3-bubby19.vercel.app/
 
 # 🚀 Problem Statement
 
