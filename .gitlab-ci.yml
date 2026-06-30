@@ -1,9 +1,7 @@
 stages:
-  - quality
+  - verify
 
-hello_pipeline:
-  stage: quality
-  tags:
-    - local-runner
+python_version:
+  stage: verify
   script:
-    - echo "GitLab Runner is working successfully!"
+    - python --version
