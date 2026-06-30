@@ -1,4 +1,5 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 export type ChatResponse = {
   answer?: string;
@@ -26,17 +27,24 @@ export async function uploadDocument(file: File) {
 
   const response = await fetch(`${API_BASE_URL}/documents/upload`, {
     method: "POST",
-    body: formData
+    body: formData,
   });
 
-  return parseResponse<{ message?: string; structured_data?: StructuredUploadData }>(response);
+  return parseResponse<{
+    message?: string;
+    structured_data?: StructuredUploadData;
+  }>(response);
 }
 
 export async function askDocumentQuestion(question: string) {
   const response = await fetch(`${API_BASE_URL}/chat`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question })
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      question,
+    }),
   });
 
   return parseResponse<ChatResponse>(response);
@@ -44,7 +52,8 @@ export async function askDocumentQuestion(question: string) {
 
 async function parseResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
+    const text = await response.text();
+    throw new Error(text || `Request failed with status ${response.status}`);
   }
 
   return response.json() as Promise<T>;

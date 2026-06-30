@@ -12,7 +12,11 @@ export function UploadPanel({ onStructuredData }: UploadPanelProps) {
   const [file, setFile] = useState<File | null>(null);
   const { isBusy, setStatus } = useAppContext();
   const runAction = useAsyncAction();
-  const fileLabel = useMemo(() => file?.name ?? "Choose a document, audio, video, or any file", [file]);
+
+  const fileLabel = useMemo(
+    () => file?.name ?? "Choose a document, audio, video, or any file",
+    [file]
+  );
 
   async function submitUpload() {
     if (!file) {
@@ -23,12 +27,17 @@ export function UploadPanel({ onStructuredData }: UploadPanelProps) {
     await runAction("Uploading and indexing document...", async () => {
       try {
         const data = await uploadDocument(file);
+
+        console.log("Upload Response:", data);
+
         if (data.structured_data) {
           onStructuredData(data.structured_data);
         }
+
         setStatus(data.message ?? "Document uploaded successfully.");
-      } catch {
-        setStatus("Could not upload the document. Check that the FastAPI backend is running.");
+      } catch (error: any) {
+        console.error("Upload Error:", error);
+        setStatus(error.message || "Upload failed.");
       }
     });
   }
@@ -39,10 +48,12 @@ export function UploadPanel({ onStructuredData }: UploadPanelProps) {
         <FileUp size={20} />
         <h3>Document Upload</h3>
       </div>
+
       <label className="file-drop" htmlFor="document">
         <Upload size={22} />
         <span>{fileLabel}</span>
       </label>
+
       <input
         id="document"
         className="sr-only"
@@ -50,7 +61,12 @@ export function UploadPanel({ onStructuredData }: UploadPanelProps) {
         accept=".pdf,.txt,.pptx,image/*,audio/*,video/*"
         onChange={(event) => setFile(event.target.files?.[0] ?? null)}
       />
-      <button className="primary-button" disabled={isBusy} onClick={submitUpload}>
+
+      <button
+        className="primary-button"
+        disabled={isBusy}
+        onClick={submitUpload}
+      >
         <FileUp size={17} />
         Upload
       </button>
