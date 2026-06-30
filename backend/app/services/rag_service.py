@@ -128,12 +128,44 @@ class RAGService:
 
     def _filename_answer(self, filename: str, language: str) -> str:
         pdf_name = Path(filename).stem
-        normalized_language = language.lower()
+        normalized_language = self._normalize_language(language)
         if normalized_language == "hindi":
-            return f"PDF ka naam {pdf_name} hai."
+            return f"PDF का नाम {pdf_name} है।"
         if normalized_language == "telugu":
-            return f"PDF peru {pdf_name}."
+            return f"PDF పేరు {pdf_name}."
         return f"The PDF name is {pdf_name}."
+
+    def _normalize_language(self, language: str) -> str:
+        normalized_language = language.strip().lower()
+        if normalized_language in {"hindi", "telugu"}:
+            return normalized_language
+        return "english"
+
+    def _prompt_language(self, language: str) -> str:
+        normalized_language = self._normalize_language(language)
+        if normalized_language == "hindi":
+            return "Hindi using Devanagari script"
+        if normalized_language == "telugu":
+            return "Telugu using Telugu script"
+        return "English"
+
+    def _no_passage_answer(self, document_id: int | None, language: str) -> str:
+        normalized_language = self._normalize_language(language)
+        if normalized_language == "hindi":
+            return "इस दस्तावेज़ में संबंधित जानकारी नहीं मिली।"
+        if normalized_language == "telugu":
+            return "ఈ పత్రంలో సంబంధిత సమాచారం కనబడలేదు."
+        scope = "current document" if document_id is not None else "uploaded document"
+        return f"No relevant document passages were found in the {scope}."
+
+    def _offline_answer(self, passage: str, language: str) -> str:
+        first_sentence = passage.strip().split(".")[0].strip()
+        normalized_language = self._normalize_language(language)
+        if normalized_language == "hindi":
+            return f"लोकल LLM ऑफलाइन है, सबसे नज़दीकी उत्तर है: {first_sentence}।"
+        if normalized_language == "telugu":
+            return f"లోకల్ LLM ఆఫ్‌లైన్‌లో ఉంది, దగ్గరి సమాధానం: {first_sentence}."
+        return f"Local LLM is offline, but the closest match is: {first_sentence}."
 
     def answer_question(
         self,
@@ -170,9 +202,8 @@ class RAGService:
                 )
 
             if not retrieved:
-                scope = "current document" if document_id is not None else "uploaded document"
                 return {
-                    "answer": f"No relevant document passages were found in the {scope}.",
+                    "answer": self._no_passage_answer(document_id, language),
                     "sources": [],
                 }
 
@@ -188,7 +219,7 @@ class RAGService:
             prompt = (
                 "You are Second Brain AI, a helpful personal knowledge assistant.\n"
                 f"{scope_instruction}\n"
-                f"Answer in {language}.\n"
+                f"Answer in {self._prompt_language(language)}.\n"
                 "Give one short, accurate sentence with the direct solution only. "
                 "Do not add extra explanation unless the answer would be wrong without it.\n\n"
                 "=== Context Passages ===\n"
@@ -200,10 +231,7 @@ class RAGService:
 
             answer = self.llm.generate(prompt)
             if not answer:
-                first_sentence = retrieved[0]["content"].strip().split(".")[0].strip()
-                answer = (
-                    f"Local LLM is offline, but the closest match is: {first_sentence}."
-                )
+                answer = self._offline_answer(retrieved[0]["content"], language)
 
             return {
                 "answer": answer,

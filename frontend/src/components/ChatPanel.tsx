@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useAppContext } from "../context/AppContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { askDocumentQuestion } from "../services/api";
-import { formatSources } from "../utils/formatters";
 
 type ChatPanelProps = {
   onAnswer: (answer: string) => void;
@@ -29,7 +28,7 @@ export function ChatPanel({ onAnswer, documentId }: ChatPanelProps) {
     await runAction("Retrieving context and generating an answer...", async () => {
       try {
         const data = await askDocumentQuestion(question, documentId, language);
-        onAnswer(`${data.answer ?? "No answer returned."}${formatSources(data.sources)}`);
+        onAnswer(data.answer ?? "No answer returned.");
         setStatus("Answer generated.");
       } catch {
         setStatus("Could not reach the chat endpoint yet.");
