@@ -9,9 +9,11 @@ stages:
   - environment
   - python_location
   - success
-  - formatting
   - lint
+  - format
   - type_check
+  - test
+  - coverage
   - security
   - semantic_commit
 
@@ -65,19 +67,21 @@ success_message:
   script:
     - Write-Host "Second Brain AI CI/CD is working!"
 
-formatting_check:
-  stage: formatting
-  script:
-    - cd backend
-    - pip install black
-    - black --check .
-
 lint_check:
   stage: lint
   script:
     - cd backend
     - pip install ruff
     - ruff check .
+  allow_failure: false
+
+format_check:
+  stage: format
+  script:
+    - cd backend
+    - pip install ruff
+    - ruff format --check .
+  allow_failure: false
 
 type_check:
   stage: type_check
@@ -85,6 +89,38 @@ type_check:
     - cd frontend
     - npm install
     - npx tsc --noEmit
+  allow_failure: false
+
+test_backend:
+  stage: test
+  script:
+    - cd backend
+    - pip install pytest pytest-cov
+    - pytest tests/ -v --tb=short
+  allow_failure: false
+  artifacts:
+    when: always
+    reports:
+      junit: backend/test-results.xml
+    paths:
+      - backend/test-results.xml
+
+coverage_report:
+  stage: coverage
+  script:
+    - cd backend
+    - pip install pytest pytest-cov
+    - pytest tests/ --cov=app --cov-report=xml --cov-report=html --cov-report=term
+  allow_failure: false
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+    paths:
+      - backend/coverage.xml
+      - backend/htmlcov/
 security_scan:
   stage: security
   script:

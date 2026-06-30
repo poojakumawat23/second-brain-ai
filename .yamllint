@@ -1,0 +1,80 @@
+# YAML Lint Configuration
+# https://yamllint.readthedocs.io/
+
+extends: default
+
+rules:
+  # Line length
+  line-length:
+    max: 120
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: false
+
+  # Indentation
+  indentation:
+    spaces: 2
+    indent-sequences: true
+
+  # Document start
+  document-start:
+    present: false
+
+  # Truthy values
+  truthy:
+    level: warning
+
+  # Trailing spaces
+  trailing-spaces:
+    level: warning
+
+  # New line at end of file
+  new-line-at-end-of-file:
+    level: warning
+
+  # New lines
+  new-lines:
+    type: unix
+
+  # Comments
+  comments:
+    min-spaces-from-content: 1
+
+  # Comments indentation
+  comments-indentation:
+    level: warning
+
+  # Key duplication
+  key-duplicates:
+    level: error
+
+  # Empty values
+  empty-values:
+    level: warning
+
+  # Hyphens
+  hyphens:
+    level: warning
+
+  # Commas
+  commas:
+    level: warning
+
+  # Brackets
+  brackets:
+    level: warning
+    max-spaces-inside: 0
+
+  # Curly braces
+  curly-braces:
+    level: warning
+    max-spaces-inside: 0
+
+  # Colons
+  colons:
+    level: warning
+    max-spaces-after: 1
+
+  # Dashes
+  dashes:
+    level: warning
+    max-spaces-after: 1
