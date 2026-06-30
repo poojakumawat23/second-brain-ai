@@ -48,7 +48,7 @@ working_directory:
 environment_variables:
   stage: environment
   script:
-    - Get-ChildItem Env:
+    - "Get-ChildItem Env:"
 
 python_location:
   stage: python_location
