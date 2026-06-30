@@ -1,0 +1,84 @@
+# Git-Cliff Configuration
+# https://git-cliff.org/docs/configuration/
+
+[changelog]
+header = """
+# Changelog
+
+All notable changes to **Second Brain AI** will be documented in this file.
+
+The format follows the principles of [Keep a Changelog](https://keepachangelog.com/) and uses semantic versioning.
+
+"""
+body = """
+{% if version %}\
+    ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+    ## [Unreleased]
+{% endif %}\
+{% if previous %}\
+    {% if previous.version %}
+        [{{ previous.version | trim_start_matches(pat="v") }}]: \
+        https://github.com/Pooja_kumawat/second-brain-ai/compare/{{ previous.version }}...{{ version }}
+    {% endif %}
+{% endif %}
+{% if version %}
+    [{{ version | trim_start_matches(pat="v") }}]: \
+    https://github.com/Pooja_kumawat/second-brain-ai/compare/{{ previous.version }}...{{ version }}
+{% endif %}
+{% if version %}
+    {% if previous.version %}
+        [{{ previous.version | trim_start_matches(pat="v") }}]: \
+        https://github.com/Pooja_kumawat/second-brain-ai/releases/tag/{{ previous.version }}
+    {% endif %}
+{% endif %}
+{% if version %}
+    [{{ version | trim_start_matches(pat="v") }}]: \
+    https://github.com/Pooja_kumawat/second-brain-ai/releases/tag/{{ version }}
+{% endif %}
+### {{ "{%" }} if categories %{{ "%}" }}
+{% for category, commits in categories | dictsort(by="value") %}
+    ### {{ category | upper_first }}
+    {% for commit in commits %}
+        - {{ commit.message | split(pat="\n") | first | trim | upper_first }}
+          ({{ commit.id | truncate(length=7, end="") }})
+    {% endfor %}
+{% endfor %}
+{% else %}
+    - No changes yet
+{% endif %}
+"""
+footer = """
+{% if version %}\
+{% endif %}
+"""
+trim = true
+postprocessors = [
+    { pattern = '\(#\\d+\)$', replace = "" },  # Remove issue numbers
+]
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+commit_parsers = [
+    { message = "^feat", group = "Features" },
+    { message = "^fix", group = "Bug Fixes" },
+    { message = "^doc", group = "Documentation" },
+    { message = "^perf", group = "Performance" },
+    { message = "^refactor", group = "Refactoring" },
+    { message = "^style", group = "Styling" },
+    { message = "^test", group = "Testing" },
+    { message = "^chore\\(release\\)", group = "Releases" },
+    { message = "^chore", group = "Miscellaneous" },
+    { message = "^revert", group = "Reverts" },
+    { body = ".*security", group = "Security" },
+]
+filter_commits = false
+tag_pattern = "v[0-9]*"
+skip_tags = ""
+topo_order = false
+sort_commits = "oldest"
+
+[gitremote]
+name = "origin"
