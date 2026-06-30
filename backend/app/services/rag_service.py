@@ -106,11 +106,53 @@ class RAGService:
             for distance, index in scores[:top_k]
         ]
 
-    def answer_question(self, question: str, document_id: int | None = None) -> dict:
+    def _get_document_filename(self, document_id: int) -> str | None:
+        conn = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT filename FROM documents WHERE id = ?", (document_id,))
+        row = cursor.fetchone()
+        conn.close()
+        return row[0] if row else None
+
+    def _is_filename_question(self, question: str) -> bool:
+        normalized_question = question.lower()
+        return (
+            "pdf name" in normalized_question
+            or "file name" in normalized_question
+            or "filename" in normalized_question
+            or "document name" in normalized_question
+            or "what is the name" in normalized_question
+            or "name of pdf" in normalized_question
+            or "name of the pdf" in normalized_question
+        )
+
+    def _filename_answer(self, filename: str, language: str) -> str:
+        pdf_name = Path(filename).stem
+        normalized_language = language.lower()
+        if normalized_language == "hindi":
+            return f"PDF ka naam {pdf_name} hai."
+        if normalized_language == "telugu":
+            return f"PDF peru {pdf_name}."
+        return f"The PDF name is {pdf_name}."
+
+    def answer_question(
+        self,
+        question: str,
+        document_id: int | None = None,
+        language: str = "English",
+    ) -> dict:
         """
         Searches documents semantically and queries LLM for a retrieved response.
         """
         try:
+            if document_id is not None and self._is_filename_question(question):
+                filename = self._get_document_filename(document_id)
+                if filename:
+                    return {
+                        "answer": self._filename_answer(filename, language),
+                        "sources": [filename],
+                    }
+
             if document_id is not None:
                 retrieved = self._search_document_chunks(
                     question, document_id=document_id, top_k=5
@@ -142,25 +184,11 @@ class RAGService:
                 )
                 sources.add(item["source"])
 
-            normalized_question = question.lower()
-            asks_for_filename = (
-                "pdf name" in normalized_question
-                or "file name" in normalized_question
-                or "filename" in normalized_question
-                or "document name" in normalized_question
-            )
-            if asks_for_filename and sources:
-                filename = next(iter(sources))
-                pdf_name = Path(filename).stem
-                return {
-                    "answer": f"The PDF name is {pdf_name}.",
-                    "sources": list(sources),
-                }
-
             context_str = "\n\n".join(context_blocks)
             prompt = (
                 "You are Second Brain AI, a helpful personal knowledge assistant.\n"
                 f"{scope_instruction}\n"
+                f"Answer in {language}.\n"
                 "Give one short, accurate sentence with the direct solution only. "
                 "Do not add extra explanation unless the answer would be wrong without it.\n\n"
                 "=== Context Passages ===\n"

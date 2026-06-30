@@ -12,7 +12,7 @@ type ChatPanelProps = {
 
 export function ChatPanel({ onAnswer, documentId }: ChatPanelProps) {
   const [question, setQuestion] = useState("");
-  const { isBusy, setStatus } = useAppContext();
+  const { isBusy, language, setStatus } = useAppContext();
   const runAction = useAsyncAction();
 
   async function submitQuestion() {
@@ -28,7 +28,7 @@ export function ChatPanel({ onAnswer, documentId }: ChatPanelProps) {
 
     await runAction("Retrieving context and generating an answer...", async () => {
       try {
-        const data = await askDocumentQuestion(question, documentId);
+        const data = await askDocumentQuestion(question, documentId, language);
         onAnswer(`${data.answer ?? "No answer returned."}${formatSources(data.sources)}`);
         setStatus("Answer generated.");
       } catch {
