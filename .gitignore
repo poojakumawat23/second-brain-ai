@@ -5,6 +5,7 @@ venv/
 .env
 backend/uploads/
 backend/database/*.db
+backend/logs/*.log
 database/*.db
 node_modules/
 dist/
