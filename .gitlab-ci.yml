@@ -4,6 +4,11 @@ stages:
   - git
   - backend
   - frontend
+  - files
+  - working_directory
+  - environment
+  - python_location
+  - success
 
 python_version:
   stage: python
@@ -29,3 +34,28 @@ frontend_check:
   stage: frontend
   script:
     - Test-Path frontend
+
+list_files:
+  stage: files
+  script:
+    - Get-ChildItem
+
+working_directory:
+  stage: working_directory
+  script:
+    - pwd
+
+environment_variables:
+  stage: environment
+  script:
+    - Get-ChildItem Env:
+
+python_location:
+  stage: python_location
+  script:
+    - where python
+
+success_message:
+  stage: success
+  script:
+    - Write-Host "Second Brain AI CI/CD is working!"
