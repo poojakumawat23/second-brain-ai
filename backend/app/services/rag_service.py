@@ -126,15 +126,6 @@ class RAGService:
             or "name of the pdf" in normalized_question
         )
 
-    def _filename_answer(self, filename: str, language: str) -> str:
-        pdf_name = Path(filename).stem
-        normalized_language = self._normalize_language(language)
-        if normalized_language == "hindi":
-            return f"PDF का नाम {pdf_name} है।"
-        if normalized_language == "telugu":
-            return f"PDF పేరు {pdf_name}."
-        return f"The PDF name is {pdf_name}."
-
     def _normalize_language(self, language: str) -> str:
         normalized_language = language.strip().lower()
         if normalized_language in {"hindi", "telugu"}:
@@ -149,23 +140,31 @@ class RAGService:
             return "Telugu using Telugu script"
         return "English"
 
+    def _filename_answer(self, filename: str, language: str) -> str:
+        pdf_name = Path(filename).stem
+        normalized_language = self._normalize_language(language)
+        if normalized_language == "hindi":
+            return f"PDF \u0915\u093e \u0928\u093e\u092e {pdf_name} \u0939\u0948\u0964"
+        if normalized_language == "telugu":
+            return f"PDF \u0c2a\u0c47\u0c30\u0c41 {pdf_name}."
+        return f"The PDF name is {pdf_name}."
+
     def _no_passage_answer(self, document_id: int | None, language: str) -> str:
         normalized_language = self._normalize_language(language)
         if normalized_language == "hindi":
-            return "इस दस्तावेज़ में संबंधित जानकारी नहीं मिली।"
+            return "\u0907\u0938 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c \u092e\u0947\u0902 \u0938\u0902\u092c\u0902\u0927\u093f\u0924 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u0940\u0964"
         if normalized_language == "telugu":
-            return "ఈ పత్రంలో సంబంధిత సమాచారం కనబడలేదు."
+            return "\u0c08 \u0c2a\u0c24\u0c4d\u0c30\u0c02\u0c32\u0c4b \u0c38\u0c02\u0c2c\u0c02\u0c27\u0c3f\u0c24 \u0c38\u0c2e\u0c3e\u0c1a\u0c3e\u0c30\u0c02 \u0c15\u0c28\u0c2c\u0c21\u0c32\u0c47\u0c26\u0c41."
         scope = "current document" if document_id is not None else "uploaded document"
         return f"No relevant document passages were found in the {scope}."
 
-    def _offline_answer(self, passage: str, language: str) -> str:
-        first_sentence = passage.strip().split(".")[0].strip()
+    def _offline_answer(self, language: str) -> str:
         normalized_language = self._normalize_language(language)
         if normalized_language == "hindi":
-            return f"लोकल LLM ऑफलाइन है, सबसे नज़दीकी उत्तर है: {first_sentence}।"
+            return "\u0932\u094b\u0915\u0932 LLM \u0911\u092b\u0932\u093e\u0907\u0928 \u0939\u0948, \u0907\u0938\u0932\u093f\u090f \u092e\u0948\u0902 \u0938\u091f\u0940\u0915 \u0909\u0924\u094d\u0924\u0930 \u0928\u0939\u0940\u0902 \u0926\u0947 \u0938\u0915\u0924\u093e\u0964"
         if normalized_language == "telugu":
-            return f"లోకల్ LLM ఆఫ్‌లైన్‌లో ఉంది, దగ్గరి సమాధానం: {first_sentence}."
-        return f"Local LLM is offline, but the closest match is: {first_sentence}."
+            return "\u0c32\u0c4b\u0c15\u0c32\u0c4d LLM \u0c06\u0c2b\u0c4d\u0c32\u0c48\u0c28\u0c4d\u0c32\u0c4b \u0c09\u0c02\u0c26\u0c3f, \u0c15\u0c3e\u0c2c\u0c1f\u0c4d\u0c1f\u0c3f \u0c28\u0c47\u0c28\u0c41 \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c2e\u0c48\u0c28 \u0c38\u0c2e\u0c3e\u0c27\u0c3e\u0c28\u0c02 \u0c07\u0c35\u0c4d\u0c35\u0c32\u0c47\u0c28\u0c41."
+        return "Local LLM is offline, so I cannot give an accurate answer."
 
     def answer_question(
         self,
@@ -220,6 +219,8 @@ class RAGService:
                 "You are Second Brain AI, a helpful personal knowledge assistant.\n"
                 f"{scope_instruction}\n"
                 f"Answer in {self._prompt_language(language)}.\n"
+                "Answer only if the context clearly supports it. "
+                "If the context does not clearly contain the answer, say you cannot find it in the document. "
                 "Give one short, accurate sentence with the direct solution only. "
                 "Do not add extra explanation unless the answer would be wrong without it.\n\n"
                 "=== Context Passages ===\n"
@@ -231,7 +232,7 @@ class RAGService:
 
             answer = self.llm.generate(prompt)
             if not answer:
-                answer = self._offline_answer(retrieved[0]["content"], language)
+                answer = self._offline_answer(language)
 
             return {
                 "answer": answer,
