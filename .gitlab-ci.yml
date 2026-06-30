@@ -1,0 +1,9 @@
+stages:
+  - quality
+
+hello_pipeline:
+  stage: quality
+  tags:
+    - local-runner
+  script:
+    - echo "GitLab Runner is working successfully!"
