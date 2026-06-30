@@ -9,7 +9,11 @@ stages:
   - environment
   - python_location
   - success
-  - quality_checks
+  - formatting
+  - lint
+  - type_check
+  - security
+  - semantic_commit
 
 python_version:
   stage: python
@@ -62,14 +66,14 @@ success_message:
     - Write-Host "Second Brain AI CI/CD is working!"
 
 formatting_check:
-  stage: quality_checks
+  stage: formatting
   script:
     - cd backend
     - pip install black
     - black --check .
 
 lint_check:
-  stage: quality_checks
+  stage: lint
   script:
     - cd backend
     - pip install ruff
@@ -80,16 +84,16 @@ type_check:
   script:
     - cd backend
     - pip install mypy
-    - mypy app --ignore-missing-imports --explicit-package-bases
+    - python -m mypy app --ignore-missing-imports --explicit-package-bases
 
 security_scan:
-  stage: quality_checks
+  stage: security
   script:
     - cd backend
     - pip install bandit
     - bandit -r app
 
 semantic_commit_check:
-  stage: quality_checks
+  stage: semantic_commit
   script:
     - git log -1 --pretty=%s
