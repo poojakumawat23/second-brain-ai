@@ -5,3 +5,23 @@ python_version:
   stage: verify
   script:
     - python --version
+
+pip_version:
+  stage: verify
+  script:
+    - pip --version
+
+git_version:
+  stage: verify
+  script:
+    - git --version
+
+backend_exists:
+  stage: verify
+  script:
+    - Test-Path backend
+
+frontend_exists:
+  stage: verify
+  script:
+    - Test-Path frontend
