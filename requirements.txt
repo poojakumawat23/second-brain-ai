@@ -1,7 +1,7 @@
-streamlit
+streamlit==1.46.1
 
 fastapi==0.115.6
-uvicorn[standard]==0.34.0
+uvicorn==0.34.0
 python-multipart==0.0.20
 pydantic==2.10.4
 pydantic-settings==2.7.0
@@ -15,9 +15,14 @@ pytesseract==0.3.13
 langchain==0.3.13
 llama-index==0.12.10
 sentence-transformers==3.3.1
-faiss-cpu==1.9.0.post1
+faiss-cpu
 
-# Storage and utilities
+# Storage
 sqlalchemy==2.0.36
 aiofiles==24.1.0
 python-dotenv==1.0.1
+
+# Core dependencies
+numpy
+pandas
+requests
