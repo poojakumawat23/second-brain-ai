@@ -16,16 +16,14 @@ def search_documents(query: str = Query(..., min_length=1)):
         for file_path in UPLOAD_DIR.glob("*.txt"):
             content = file_path.read_text(encoding="utf-8", errors="ignore")
             if query_lower in content.lower():
-                matches.append({
-                    "source": file_path.name,
-                    "content": content[:500]
-                })
+                matches.append({"source": file_path.name, "content": content[:500]})
 
     return {
-        "results": matches or [
+        "results": matches
+        or [
             {
                 "source": "Search service",
-                "content": "No indexed text match found yet. Upload TXT files or connect FAISS semantic search next."
+                "content": "No indexed text match found yet. Upload TXT files or connect FAISS semantic search next.",
             }
         ]
     }

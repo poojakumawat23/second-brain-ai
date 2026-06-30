@@ -43,10 +43,13 @@ def save_document(filename, file_path, file_type, text_length, chunk_count):
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    cursor.execute(
+        """
         INSERT INTO documents (filename, file_path, file_type, text_length, chunk_count)
         VALUES (?, ?, ?, ?, ?)
-    """, (filename, file_path, file_type, text_length, chunk_count))
+    """,
+        (filename, file_path, file_type, text_length, chunk_count),
+    )
 
     document_id = cursor.lastrowid
     conn.commit()
@@ -60,10 +63,13 @@ def save_chunks(document_id, chunks):
     cursor = conn.cursor()
 
     for index, chunk in enumerate(chunks):
-        cursor.execute("""
+        cursor.execute(
+            """
             INSERT INTO chunks (document_id, chunk_index, content)
             VALUES (?, ?, ?)
-        """, (document_id, index, chunk))
+        """,
+            (document_id, index, chunk),
+        )
 
     conn.commit()
     conn.close()

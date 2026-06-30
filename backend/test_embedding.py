@@ -7,7 +7,7 @@ def main():
     texts = [
         "Artificial Intelligence",
         "Machine Learning",
-        "Second Brain AI is an offline knowledge assistant."
+        "Second Brain AI is an offline knowledge assistant.",
     ]
 
     embeddings = model.encode(texts)

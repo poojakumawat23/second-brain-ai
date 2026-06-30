@@ -38,5 +38,5 @@ def startup_event():
 def root():
     return {
         "message": "Second Brain AI backend is running locally",
-        "status": "offline-first ready"
+        "status": "offline-first ready",
     }
