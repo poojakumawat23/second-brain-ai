@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# SQLite database
+database/*.db
+backend/database/*.db
+
+# Uploads
+uploads/
+backend/uploads/
+
+# Environment files
+.env
+.env.*
+
+# Node
+node_modules/
+dist/
