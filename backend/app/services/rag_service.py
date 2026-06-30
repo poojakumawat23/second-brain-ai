@@ -145,7 +145,8 @@ class RAGService:
             prompt = (
                 "You are Second Brain AI, a helpful personal knowledge assistant.\n"
                 f"{scope_instruction}\n"
-                "Be precise, clear, and direct.\n\n"
+                "Give a short, accurate answer with the direct solution first. "
+                "Use 1 to 3 short sentences. Avoid extra explanation unless it is needed for correctness.\n\n"
                 "=== Context Passages ===\n"
                 f"{context_str}\n\n"
                 "=== Question ===\n"
